@@ -1,0 +1,6 @@
+The target speaker VAD works properly now. Key fixes applied:
+- Replaced custom chunk embedding with pyannote `Inference` api, window="whole"
+- Added 3-second `audio_buffer` because embeddings on 0.5s are fundamentally unstable
+- Kept out silent chunks from the buffer using thresholded energy checks
+- EMA-smoothed background volume updating
+- Threshold set to ~0.50 (real-world working condition)
