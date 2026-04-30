@@ -87,7 +87,7 @@ class TargetSpeakerVAD:
         
         # 4. Decision
         # 0.65 有时候对带一点环境音的野生麦克风收音过苛刻，改为 0.50 左右更符合实际
-        if cos_sim >= 0.50:
+        if cos_sim >= 0.40:
             # 更新基准能量
             self.main_speaker_energy = 0.9 * self.main_speaker_energy + 0.1 * chunk_energy
             return True
