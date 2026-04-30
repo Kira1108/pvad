@@ -4,6 +4,16 @@ This is a lightweight, real-time Voice Activity Detection (VAD) module that is l
 
 It effectively ignores background noises and other people's voices by maintaining a dynamic energy gate and using a long-short sliding buffer to smoothly extract stable acoustic features for real-time verification.
 
+**录入主说话人声音，根据声纹识别**
+```python
+python live_demo.py
+```
+
+**前10秒通过silero vad积攒主说话人声音，然后开始升温拒识**
+```python
+python live_telephone_demo.py
+```
+
 ## Features
 - **Energy Gating**: Automatically rejects low-energy chunks (background noise or breaths) before triggering heavy neural network extraction, saving compute overhead.
 - **Dynamic Context Buffering**: Audio is captured and processed in rapid **0.5-second slices** for low latency, but is piped into a **3-second sliding window buffer** to form a highly-stable context. This allows Pyannote to extract fully-fledged voice embeddings.
